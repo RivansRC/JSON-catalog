@@ -1,0 +1,36 @@
+{
+  "$schema": "jarvis-tool/v1",
+  "id": "yandex_search",
+  "name": "Поиск в интернете (Яндекс)",
+  "execution": "android",
+  "description": "Веб-поиск через Яндекс XML API (официальный, нужен ключ). Возвращает список ссылок и сниппеты по запросу.",
+  "keywords": ["найди в интернете", "поиск", "поищи", "найди сайт", "поиск в яндекс", "найди статью", "google", "гугл"],
+  "commands": [
+    {
+      "name": "search",
+      "description": "Поиск в интернете по запросу.",
+      "match": ["найди в интернете", "поищи", "найди сайт", "поиск", "найди статью", "гугл", "google"],
+      "params": [
+        { "key": "query", "label": "Запрос", "from": "text", "optional": false }
+      ],
+      "steps": [
+        {
+          "request": {
+            "url": "https://yandex.com/search/xml",
+            "query": {
+              "folderid": "{{folderId}}",
+              "apikey": "{{apiKey}}",
+              "query": "{{query}}",
+              "l10n": "ru",
+              "page": "0"
+            }
+          },
+          "store": "xml"
+        }
+      ],
+      "response": {
+        "template": "Результаты поиска по «{{query}}»:\n{{xml.text}}"
+      }
+    }
+  ]
+}

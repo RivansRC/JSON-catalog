@@ -1,0 +1,244 @@
+[
+  {
+    "id": "kemerovo_map",
+    "name": "Кемерово: карты и транспорт",
+    "kind": "api",
+    "group": "Карты",
+    "execution": "android",
+    "impl": "tool:kemerovo_map",
+    "description": "Карты Кемерово (скачивается с GitHub как коннектор): адрес по названию и наоборот, маршруты с поворотами (машина/пешком/вело) и временем, ближайшие кафе/магазины/аптеки, остановки рядом. Открытые данные (Nominatim + OSRM), работает на телефоне без ПК и ключей.",
+    "keywords": ["кемерово", "карты", "адрес", "маршрут", "как добраться", "сколько ехать", "время в пути", "ближайшее кафе", "ближайший магазин", "аптека рядом", "остановка", "автобус", "где находится", "адрес по названию", "что по адресу"],
+    "sizeMb": 1,
+    "capabilities": [
+      "найти адрес по названию места",
+      "узнать адрес/название по координатам",
+      "построить маршрут с поворотами и временем",
+      "найти ближайшие кафе, магазины, аптеки",
+      "найти остановки общественного транспорта рядом"
+    ],
+    "endpoints": [
+      { "name": "geocode", "description": "адрес/название → координаты" },
+      { "name": "reverse", "description": "координаты → адрес" },
+      { "name": "route", "description": "маршрут: дистанция, время, повороты" },
+      { "name": "places_nearby", "description": "ближайшие заведения вокруг точки" },
+      { "name": "stops_nearby", "description": "остановки рядом" }
+    ]
+  },
+  {
+    "id": "weather",
+    "name": "Погода",
+    "kind": "api",
+    "group": "Погода",
+    "execution": "android",
+    "impl": "tool:weather",
+    "description": "Погода в городе (температура, ветер, влажность, осадки) через бесплатный open-meteo.com. Скачивается с GitHub как коннектор и работает прямо на телефоне, без ПК и ключей.",
+    "keywords": ["погода", "температура", "градус", "холодно", "жарко", "дождь", "ветер", "сколько градусов", "какая погода"],
+    "sizeMb": 1,
+    "capabilities": ["текущая погода в городе", "температура и ветер"],
+    "endpoints": [
+      { "name": "current_weather", "description": "текущая погода в городе" }
+    ]
+  },
+  {
+    "id": "yandex_mail",
+    "name": "Яндекс Почта",
+    "kind": "api",
+    "group": "Почта",
+    "execution": "builtin",
+    "impl": "ImapMailClient",
+    "description": "Почта Яндекса (IMAP, встроен в Джарвиса): чтение писем, отправка, поиск по вложениям. Работает на телефоне без ПК.",
+    "keywords": ["яндекс почта", "почта", "письма", "почта яндекс"],
+    "sizeMb": 5,
+    "capabilities": ["читать письма", "отправить письмо", "поиск"],
+    "endpoints": [
+      { "name": "inbox", "description": "прочитать последние письма" },
+      { "name": "send", "description": "отправить письмо" },
+      { "name": "search", "description": "поиск по письмам" }
+    ]
+  },
+  {
+    "id": "yandex_disk",
+    "name": "Яндекс Диск",
+    "kind": "api",
+    "group": "Хранилище",
+    "execution": "pc",
+    "impl": "pc:files_disk",
+    "description": "Облачное хранилище: загрузка, скачивание, удаление файлов. Требует ПК/сервера с токеном Яндекса.",
+    "keywords": ["яндекс диск", "загрузи на диск", "скачай с диска", "облако"],
+    "sizeMb": 10,
+    "capabilities": ["загрузить файл", "скачать файл", "удалить файл"],
+    "endpoints": [
+      { "name": "upload", "description": "загрузить файл в облако" },
+      { "name": "download", "description": "скачать файл из облака" },
+      { "name": "delete", "description": "удалить файл из облака" }
+    ]
+  },
+  {
+    "id": "telegram",
+    "name": "Telegram",
+    "kind": "api",
+    "group": "Мессенджеры",
+    "execution": "pc",
+    "impl": "builtin:TelegramBotService",
+    "description": "Telegram: отправка сообщений/файлов, чтение входящих через бота. Для полной автоматизации нужен ПК-агент.",
+    "keywords": ["телеграм", "тг", "telegram", "напиши в телеграм"],
+    "sizeMb": 6,
+    "capabilities": ["отправить сообщение", "отправить файл", "прочитать входящие"],
+    "endpoints": [
+      { "name": "send_message", "description": "отправить сообщение" },
+      { "name": "send_file", "description": "отправить файл в чат" },
+      { "name": "read_inbox", "description": "прочитать входящие" }
+    ]
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "api",
+    "group": "Почта",
+    "execution": "pc",
+    "impl": "pc:gmail_smtp",
+    "description": "Gmail: чтение писем, отправка. Требует внешнего сервиса/ПК (OAuth/приложения Google).",
+    "keywords": ["gmail", "почта гугл", "письма гугл"],
+    "sizeMb": 5,
+    "capabilities": ["читать письма", "отправить письмо"],
+    "endpoints": [
+      { "name": "inbox", "description": "прочитать письма" },
+      { "name": "send", "description": "отправить письмо" }
+    ]
+  },
+  {
+    "id": "yandex_smart_home",
+    "name": "Умный дом",
+    "kind": "api",
+    "group": "Умный дом",
+    "execution": "pc",
+    "impl": "pc:smart_home",
+    "description": "Управление умным домом: свет, температура, розетки, сценарии. Требует сервера/шлюза.",
+    "keywords": ["умный дом", "включи свет", "температуру", "сценарий", "розетки"],
+    "sizeMb": 12,
+    "capabilities": ["свет", "температура", "розетки", "сценарии"],
+    "endpoints": [
+      { "name": "lights", "description": "свет" },
+      { "name": "climate", "description": "температура" },
+      { "name": "sockets", "description": "розетки" },
+      { "name": "scenes", "description": "сценарии" }
+    ]
+  },
+  {
+    "id": "yandex",
+    "name": "Яндекс (поиск/погода/карты)",
+    "kind": "api",
+    "group": "Яндекс",
+    "execution": "pc",
+    "impl": "pc:yandex_api",
+    "description": "Сервисы Яндекса: поиск, погода, карты. Требует API-ключей Яндекса.",
+    "keywords": ["яндекс", "алиса", "погода", "карты", "поищи в яндекс"],
+    "sizeMb": 8,
+    "capabilities": ["поиск", "погода", "карты"],
+    "endpoints": [
+      { "name": "search", "description": "поиск" },
+      { "name": "weather", "description": "погода" },
+      { "name": "maps", "description": "карты и маршруты" }
+    ]
+  },
+  {
+    "id": "pc_agent",
+    "name": "ПК-агент",
+    "kind": "api",
+    "group": "Компьютер",
+    "execution": "pc",
+    "impl": "pc:pc_agent",
+    "requiredSettings": [
+      { "key": "access_token", "label": "VK токен", "type": "password" },
+      { "key": "group_id", "label": "ID группы VK", "type": "number" }
+    ],
+    "description": "Управление ПК (Windows) через облако VK-бота: статус, скачивание, чтение веб-страниц, системные параметры, окна, поиск в проводнике. Требует запущенного Python-агента на ПК.",
+    "keywords": ["пк", "компьютер", "комп", "windows", "на пк", "установи на пк"],
+    "sizeMb": 3,
+    "capabilities": [
+      "проверить состояние ПК",
+      "скачать файл на ПК",
+      "прочитать веб-страницу на ПК",
+      "системные параметры",
+      "список окон",
+      "поиск в проводнике",
+      "открыть приложение"
+    ],
+    "endpoints": [
+      { "name": "status", "description": "доступен ли ПК" },
+      { "name": "download", "description": "скачать на ПК" },
+      { "name": "web_fetch", "description": "прочитать веб-страницу" },
+      { "name": "set_system", "description": "системный параметр" },
+      { "name": "list_windows", "description": "список окон" },
+      { "name": "explorer_search", "description": "поиск файлов" },
+      { "name": "open_app", "description": "открыть приложение" }
+    ]
+  },
+  {
+    "id": "pc_bridge",
+    "name": "Связь с ПК (VK)",
+    "kind": "api",
+    "group": "Компьютер",
+    "execution": "pc",
+    "impl": "pc:pc_bridge",
+    "requiredSettings": [
+      { "key": "access_token", "label": "VK токен", "type": "password" },
+      { "key": "group_id", "label": "ID группы VK", "type": "number" }
+    ],
+    "description": "Канал связи телефон ↔ ПК через VK-бота (Long Poll). На одном и том же ПК-агенте эти же токен и ID группы. Без IP и VPN, работает в любой сети.",
+    "keywords": ["связь с пк", "пк связь", "бридж", "канал с пк", "соединить с пк"],
+    "sizeMb": 1,
+    "capabilities": [
+      "соединить телефон и ПК",
+      "передавать команды на ПК через VK",
+      "работает без IP и VPN"
+    ],
+    "endpoints": [
+      { "name": "connect", "description": "установить связь телефон↔ПК" }
+    ]
+  },
+  {
+    "id": "pc_wifi",
+    "name": "Связь с ПК (Wi-Fi)",
+    "kind": "api",
+    "group": "Компьютер",
+    "execution": "pc",
+    "impl": "pc:pc_wifi",
+    "requiredSettings": [
+      { "key": "host", "label": "IP-адрес ПК (LAN)" },
+      { "key": "port", "label": "Порт", "type": "number", "optional": true }
+    ],
+    "description": "Канал связи телефон ↔ ПК напрямую по Wi-Fi/LAN (IP-адрес ПК). Работает только в одной локальной сети.",
+    "keywords": ["связь вай фай", "связь по wifi", "wifi", "беспроводная связь"],
+    "sizeMb": 1,
+    "capabilities": [
+      "соединить телефон и ПК по Wi-Fi",
+      "работает в локальной сети без VK"
+    ],
+    "endpoints": [
+      { "name": "connect", "description": "установить связь по LAN" }
+    ]
+  },
+  {
+    "id": "yandex_search",
+    "name": "Поиск в интернете (Яндекс)",
+    "kind": "api",
+    "group": "Поиск",
+    "execution": "android",
+    "impl": "tool:yandex_search",
+    "requiredSettings": [
+      { "key": "apiKey", "label": "API-ключ Яндекс XML", "type": "password" },
+      { "key": "folderId", "label": "ID каталога (folderId)", "type": "number" }
+    ],
+    "description": "Веб-поиск через Яндекс XML API (официальный, нужен ключ). Скачивается с GitHub, работает на телефоне. Без ключа Яндекс закрывает поиск капчей, поэтому нужны настройки.",
+    "keywords": ["найди в интернете", "поиск", "поищи", "найди сайт", "поиск в яндекс", "найди статью", "google", "гугл"],
+    "sizeMb": 1,
+    "capabilities": [
+      "искать в интернете",
+      "находить сайты и статьи по запросу"
+    ],
+    "endpoints": [
+      { "name": "search", "description": "поиск по запросу" }
+    ]
+  }
+]
